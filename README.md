@@ -28,7 +28,7 @@ of it (its own reasoning, tool calls, and token cost are traced back into SigNoz
 | 🩺 **Root-cause** | Correlates latency, error rate, and top operations across services and reports specifics. |
 | 🛠️ **Act (with approval)** | Imports an APM dashboard and creates threshold alerts — **human-in-the-loop** confirms every write. |
 | 👁️ **Observe itself** | Every agent run / LLM call / tool call is an OpenTelemetry span; token usage & estimated cost follow the [GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/). |
-| 💸 **Free to run** | Groq free-tier LLM (swappable to Ollama for fully offline). No paid API required. |
+| 🔌 **Model-agnostic** | Provider-swappable via one env var — Groq, a self-hosted model (Ollama), or any hosted LLM. No vendor lock-in. |
 
 ## Architecture
 
@@ -59,7 +59,7 @@ it *pushes* its own telemetry through OTLP — so it appears in `Services` next 
 
 - **SigNoz** (self-hosted) + **SigNoz MCP server** — installed reproducibly with **[Foundry](https://signoz.io/blog/introducing-signoz-foundry/)** (`casting.yaml`)
 - **OpenTelemetry** Python SDK — traces + metrics, GenAI semantic conventions
-- **Groq** (`llama-3.3-70b-versatile`) free tier — provider-swappable LLM (Ollama fallback)
+- **Groq** (or Ollama / any hosted model) — provider-swappable LLM, chosen via one env var
 - **Python 3.11**, `mcp`, `rich`
 
 ## Quick start (reproducible)
