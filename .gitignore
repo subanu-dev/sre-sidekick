@@ -1,0 +1,24 @@
+# Secrets — never commit
+.env
+*.key
+signoz-api-key.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Local logs / scratch
+*.log
+scratch/
+
+# Foundry-generated manifests (regenerated from casting.yaml.lock)
+pours/
+
+# Recording aids (voiceover + guide) — not part of the product
+demo-assets/
